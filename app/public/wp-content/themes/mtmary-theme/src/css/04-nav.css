@@ -1,0 +1,683 @@
+/* =============================================================================
+   NAVIGATION — nav.css
+   Mobile-first: base styles = mobile, media queries add desktop features.
+   Layout: logo (left) | utility nav (top-right) / primary nav (bottom-right)
+   ============================================================================= */
+
+
+/* =============================================================================
+   SITE HEADER
+   ============================================================================= */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: var(--z-header);
+    background: transparent;
+}
+
+
+/* =============================================================================
+   MAIN NAV BAR
+   Mobile: logo stacked above primary-nav-bar (column)
+   Desktop (992px+): logo left, nav-right takes remaining space (row)
+   ============================================================================= */
+
+.main-nav-bar {
+    width: 100%;
+    position: absolute;
+}
+
+.main-nav-bar__inner {
+    display: flex;
+    flex-direction: column;         /* mobile: stack logo above nav-right */
+    max-width: var(---nav-width);
+    margin: 0 auto;
+}
+
+
+/* =============================================================================
+   LOGO
+   ============================================================================= */
+
+.nav-logo-wrap {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: var(--space-xs) var(--space-sm);
+}
+
+.nav-logo,
+.custom-logo-link {
+    display: block;
+    text-decoration: none;
+}
+
+.custom-logo-link img,
+.nav-logo img {
+    display: block;
+    width: 260px;                   /* mobile: smaller logo */
+    height: auto;
+}
+
+.nav-logo .site-name {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h4);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    white-space: nowrap;
+}
+
+.overlay-header .nav-logo .custom-logo-link img,
+.overlay-header .nav-logo img {
+    width: 160px;
+}
+
+
+/* =============================================================================
+   NAV RIGHT
+   Mobile: takes full width, stacks utility + primary vertically
+   Desktop: flex column, fills remaining header space
+   ============================================================================= */
+
+.nav-right {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+
+/* =============================================================================
+   UTILITY NAV
+   Mobile: hidden
+   Desktop (992px+): flex row, navy background, right-aligned
+   ============================================================================= */
+
+.utility-nav, .utility-nav__list {
+    display: none;                  /* hidden on mobile */
+}
+
+.utility-nav__item {
+    list-style: none;
+}
+
+.utility-nav__list a {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    white-space: nowrap;
+}
+
+.utility-nav__list a:hover {
+    color: var(--color-gold);
+}
+
+
+/* =============================================================================
+   PRIMARY NAV BAR
+   Mobile: just shows hamburger, links hidden
+   Desktop (992px+): shows links + hamburger
+   ============================================================================= */
+
+.primary-nav-bar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    min-height: 65px;  
+}
+
+/* Mobile: links hidden, hamburger only */
+.primary-nav__list {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-blue-mid);
+
+}
+
+.primary-nav__item {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.primary-nav__list a {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: var(--space-sm) var(--space-md);
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: var(--transition-fast);
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    border-right: 2px solid rgba(255, 255, 255, 0.4);
+    white-space: nowrap;
+}
+
+.primary-nav__list a:hover {
+    color: var(--color-gold);
+}
+
+
+/* =============================================================================
+   HAMBURGER
+   ============================================================================= */
+
+.nav-hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 71px;
+    height: 71px;
+    background-color: transparent;
+    color: var(--color-white);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.nav-hamburger i {
+    font-size: 2rem;
+}
+
+.nav-hamburger:hover , .nav-hamburger:active, .nav-hamburger:focus, .nav-hamburger:visited, .overlay-close:hover, .overlay-close:active, .overlay-close:focus, .overlay-close:visited {
+    background-color: var(--color-navy-lt);
+}
+
+.nav-hamburger:active {
+    transform: scale(0.95);
+}
+
+
+/* =============================================================================
+   SEARCH — inside .utility-nav
+   ============================================================================= */
+
+/* GeneratePress Rest Styles for buttons, inputs, and links
+============================================================= */
+.search-container button:hover, html .search-container input[type="button"]:hover, .search-container input[type="reset"]:hover, .search-container input[type="submit"]:hover, .search-container a.button:hover, .search-container button:focus, html .search-container input[type="button"]:focus, .search-container input[type="reset"]:focus, .search-container input[type="submit"]:focus, .search-container a.button:focus
+{
+    background-color: transparent !important;
+}
+
+.utility-nav__item.search-item {
+    list-style: none;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.search-toggle-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+    padding: var(--space-xs);
+    transition: var(--transition-fast);
+    line-height: 1;
+}
+
+.search-toggle-btn:hover {
+    color: var(--color-gold);
+}
+
+.search-toggle-btn .close-icon                              { display: none; }
+.search-container.is-open .search-toggle-btn .search-icon   { display: none; }
+.search-container.is-open .search-toggle-btn .close-icon    { display: block; }
+
+.search-form {
+    display: flex !important;              /* always in flow */
+    align-items: center;
+    max-width: 0;
+    overflow: hidden;
+    transition: max-width 0.35s ease;
+}
+
+.search-container.is-open .search-form {
+    max-width: 320px;
+}
+
+.search-form input[type="search"] {
+    background-color: var(--color-white);
+    border: none;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    width: 220px;
+}
+
+.search-form button {
+    background: var(--color-white);
+    border: none;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    padding: var(--space-xs) var(--space-sm);
+    transition: var(--transition-fast);
+}
+.search-form .search-submit-btn:hover {
+    background: var(--color-white) !important;
+    color: var(--color-primary) !important;
+}
+
+
+/* =============================================================================
+   OVERLAY
+   ============================================================================= */
+
+.overlay {
+    display: none !important;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100%;
+    z-index: var(--z-overlay);
+    overflow-y: scroll;
+}
+
+.overlay.is-open {
+    display: block !important;
+}
+
+.overlay-content {
+    position: relative;
+    width: 100%;
+}
+
+
+/* =============================================================================
+   OVERLAY HEADER
+   ============================================================================= */
+
+.overlay-header {
+    background-color: var(--color-navy);
+}
+
+.overlay-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--nav-width);
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+    gap: var(--space-sm);
+}
+
+/* Force utility list visible inside overlay regardless of viewport */
+.overlay-header__inner .utility-nav__list {
+    display: none;
+}
+
+.overlay-close {
+    background: transparent;
+    border: none;
+    color: var(--color-white);
+    font-size: var(--font-size-md);
+    font-weight: var(--weight-bold);
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: var(--space-xs) var(--space-sm);
+    transition: var(--transition-fast);
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.overlay-close:hover {
+    color: var(--color-gold);
+}
+
+
+/* =============================================================================
+   MOBILE QUICK LINKS — Apply / Visit / Give
+   Mobile: visible. Desktop (992px+): hidden.
+   ============================================================================= */
+
+.mobile-quick-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-blue-mid);
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: var(--space-md) var(--space-sm);
+}
+
+.mobile-quick-nav li {
+    list-style: none;
+}
+
+.mobile-quick-nav a {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.7);
+    padding: 0 var(--space-md);
+    transition: var(--transition-fast);
+}
+
+.mobile-quick-nav a:hover {
+    color: var(--color-gold);
+}
+
+
+/* =============================================================================
+   MOBILE SEARCH
+   Mobile: visible. Desktop (992px+): hidden.
+   ============================================================================= */
+
+.search-container-mobile {
+    background-color: var(--color-navy);
+    padding: var(--space-xs) 0 var(--space-sm);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-xs);
+}
+
+.search-container-mobile form {
+    width: 90%;
+}
+.search-container-mobile input[type="search"] {
+    background-color: var(--color-white);
+    border: none;
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-md);
+    color: var(--color-text);
+    width: 80%;
+}
+
+.search-container-mobile button {
+    background: var(--color-white);
+    border: none;
+    color: var(--color-text);
+    font-size: var(--font-size-md);
+    cursor: pointer;
+    padding: var(--space-xs) var(--space-sm);
+}
+
+
+/* =============================================================================
+   OVERLAY MEGA MENU
+   Mobile: 1 column. Expands at breakpoints.
+   ============================================================================= */
+
+.overlay-menu {
+    background-color: var(--color-white);
+    padding: var(--space-lg) var(--space-md);
+}
+
+.overlay-nav {
+    display: grid;
+    grid-template-columns: 1fr;     /* mobile: single column */
+    gap: var(--space-md);
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: var(--max-width);
+}
+
+.overlay-nav__column {
+    text-align: left;
+    list-style: none;
+}
+
+.overlay-nav__heading {
+    font-family: var(--font-display);
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-bold);
+    color: var(--color-navy);
+    text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px dashed var(--color-blue-mid);
+}
+
+.overlay-nav__heading a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.overlay-nav__heading a:hover {
+    color: var(--color-blue-mid);
+}
+
+.overlay-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.overlay-nav__item {
+    list-style: none;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--color-gray-200);
+}
+
+.overlay-nav__item:last-child {
+    border-bottom: none;
+}
+
+.overlay-nav__link {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+    padding: var(--space-xs) 0;
+    transition: var(--transition-fast);
+    letter-spacing: 0.03em;
+}
+
+.overlay-nav__link:hover {
+    color: var(--color-navy);
+    padding-left: var(--space-xs);
+}
+
+
+/* =============================================================================
+   OVERLAY FOOTER
+   ============================================================================= */
+
+.overlay-footer {
+    background-color: var(--color-navy);
+    padding: var(--space-md);
+}
+
+.overlay-footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: var(--max-width);
+}
+
+.overlay-footer-nav__item {
+    list-style: none;
+}
+
+.overlay-footer-nav a {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--weight-bold);
+    color: var(--color-white);
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: var(--space-xs) var(--space-sm);
+    display: block;
+    transition: var(--transition-fast);
+}
+
+.overlay-footer-nav a:hover {
+    color: var(--color-gold);
+}
+
+.overlay-footer-nav .lang-link a {
+    color: var(--color-gold);
+}
+
+
+/* =============================================================================
+   SKIP LINK
+   ============================================================================= */
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--color-navy);
+    color: var(--color-white);
+    padding: var(--space-xs) var(--space-sm);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    z-index: var(--z-modal);
+    font-weight: var(--weight-bold);
+    font-family: var(--font-body);
+    transition: var(--transition-fast);
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+
+/* =============================================================================
+   RESPONSIVE — mobile-first, min-width breakpoints only
+   ============================================================================= */
+
+/* --- 600px: 2-col mega menu ------------------------------------------------ */
+@media ( min-width: 600px ) {
+
+    .overlay-nav {
+        grid-template-columns: repeat( 2, 1fr );
+    }
+
+}
+
+/* --- 992px: full desktop nav ----------------------------------------------- */
+@media ( min-width: 992px ) {
+
+    /* Switch main bar to horizontal row */
+    .main-nav-bar__inner {
+        flex-direction: row;
+        align-items: stretch;
+    }
+
+    /* Fluid logo: scales from ~220px at 992px up to 425px at ~1400px */
+    .nav-logo-wrap {
+        padding: var(--space-sm) var(--space-md);
+        min-width: 0;               /* let clamp() do the work */
+        flex-shrink: 1;             /* allow it to give space to the nav */
+    }
+
+    .custom-logo-link img,
+    .nav-logo img {
+        width: clamp( 200px, 24vw, 600px );
+        padding: clamp( 8px, 1vw, 20px );
+    }
+
+    /* Show utility nav strip */
+    .overlay-header__inner .utility-nav__list {
+        display: none;
+    }
+
+    .utility-nav {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: var(--space-xs);
+    }
+
+    .utility-nav__list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Show primary links */
+    .primary-nav__list {
+        display: flex;
+        align-items: stretch;
+        height: 100%;
+    }
+
+    /* Larger primary bar */
+    .primary-nav-bar {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        font-size: 2rem;
+    }
+
+    /* Hide mobile-only overlay sections */
+    .mobile-quick-nav,
+    .search-container-mobile {
+        display: none;
+    }
+
+    /* Overlay header padding */
+    .overlay-header__inner {
+        padding: 0 var(--space-md);
+    }
+
+    .nav-hamburger {
+        background-color: var(--color-blue-mid);
+    }
+
+    .nav-hamburger i {
+        font-size: var(--font-size-lg);
+    }
+
+    .overlay-header__inner .utility-nav__list {
+        display: flex;
+        flex: 1;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+
+    .overlay-footer {
+        display: none;
+    }
+
+}
+/* --- 1200px: 5-col mega menu ----------------------------------------------- */
+@media ( min-width: 1200px ) {
+
+    .primary-nav__list a {
+        font-size: var(--font-size-xl);
+    }
+
+    .overlay-nav {
+        grid-template-columns: repeat( 5, 1fr );
+    }
+
+}

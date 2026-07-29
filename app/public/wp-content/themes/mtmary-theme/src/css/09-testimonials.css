@@ -1,0 +1,343 @@
+/* =============================================================
+   09-testimonial-block.css — Testimonial Carousel Block
+   ============================================================= */
+
+.testimonial-block {
+    width: 100%;
+    padding: var(--space-lg) 0;
+}
+
+.testimonial-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Slides Container
+   ============================================================= */
+.testimonial-slides {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.testimonial-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(0);
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* The active slide stays in normal flow so the container's height
+   always tracks it. Every other slide is absolutely positioned and
+   layered on top of it while animating in or out. */
+.testimonial-slide.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* Applied to the slide that's leaving (was .active a moment ago) */
+.testimonial-slide.exiting {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+/* Starting transform for an incoming slide — set with transitions
+   disabled, then removed on the next frame so it animates to 0 */
+.testimonial-slide.entering-from-right {
+    transform: translateX(100%);
+}
+
+.testimonial-slide.entering-from-left {
+    transform: translateX(-100%);
+}
+
+/* Target transform for an outgoing slide */
+.testimonial-slide.exit-to-left {
+    transform: translateX(-100%);
+}
+
+.testimonial-slide.exit-to-right {
+    transform: translateX(100%);
+}
+
+/* Content Layout - Mobile First
+   ============================================================= */
+.testimonial-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Image - Mobile
+   ============================================================= */
+.testimonial-image {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.testimonial-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+/* Text Section - Mobile
+   ============================================================= */
+.testimonial-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);  
+}
+
+/* Quote Styling
+   ============================================================= */
+.testimonial-quote {
+    font-weight: var(--weight-semibold);
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-base);
+    max-width: 90%;
+    padding: var(--space-sm);
+    color: var(--color-text);
+    margin: -5rem auto 0 auto;
+    background-color: var(--color-surface);
+    position: relative;
+    z-index: 1;
+}
+
+.quote-mark {
+    opacity: 0.4;
+    font-weight: var(--weight-regular);
+    font-family: var(--font-display);
+    font-size: 10rem;
+    line-height: 1;
+    color: var(--color-accent);
+    position: absolute;
+    z-index: -1;
+}
+
+.quote-mark-open {
+    top:0rem;
+    left:0rem;
+}
+
+.quote-mark-close {
+    bottom: -2rem;
+    right: 5rem;
+}
+
+/* Author Info
+   ============================================================= */
+.testimonial-author {
+    display: flex;
+    flex-direction: column;
+    padding: 0 3.75rem;
+}
+
+.author-name {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-height-heading);
+    color: var(--color-primary);
+    margin: 0;
+    padding: 0;
+}
+
+.author-program {
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+    color: var(--color-primary);
+    font-weight: var(--weight-regular);
+    margin: 0;
+    padding: 0;
+}
+
+/* Navigation - Mobile Buttons
+   ============================================================= */
+.testimonial-nav {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+.testimonial-nav-btn {
+    background-color: var(--base-2);
+    color: var(--color-navy);
+    border: none;
+    border-radius: 50%;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 3rem !important;
+    transition: var(--transition);
+    padding: 0;
+    line-height: 1;
+}
+
+.testimonial-nav-btn span {
+    height: 84px;
+}
+
+.testimonial-nav-btn:hover,
+.testimonial-nav-btn:focus {
+    background-color: var(--color-navy-lt);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.testimonial-nav-btn:active {
+    transform: scale(0.95);
+}
+
+/* Indicators (Dots)
+   ============================================================= */
+.testimonial-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--space-md);
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-gray-300);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition);
+}
+
+.indicator:hover {
+    background-color: var(--color-gray-500);
+}
+
+.indicator.active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+/* Desktop Layout - Image Left/Right
+   ============================================================= */
+@media (min-width: 900px) {
+    
+    .testimonial-content {
+        flex-direction: row;
+        gap: 20px;
+        align-items: flex-start;
+        padding: var(--space-md);
+    }
+
+    .testimonial-content[data-position="left"] {
+        flex-direction: row;
+    }
+
+    .testimonial-content[data-position="right"] {
+        flex-direction: row-reverse;
+    }
+
+    .testimonial-image {
+        flex: 0 0 42%;
+        min-height: 400px;
+    }
+
+    .testimonial-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .testimonial-text {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .testimonial-quote {
+        font-size: var(--font-size-lg);
+        padding: var(--space-md);
+        margin: 0 auto;
+    }
+   
+    .quote-mark-open {
+        top: 0rem;
+        left: 0rem;
+    }
+
+    .quote-mark-close {
+        bottom: -5rem;
+        right: 5rem;
+    }
+    .testimonial-author {
+        display: flex;
+        flex-direction: column;
+        padding: 0 5rem;
+    }
+
+    .author-name {
+        font-size: var(--font-size-xl);
+    }
+
+    .author-program {
+        font-size: var(--font-size-base);
+    }
+
+}
+
+/* Accessibility
+   ============================================================= */
+.testimonial-nav-btn:focus-visible,
+.indicator:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* Reduced Motion
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+
+    .testimonial-slide,
+    .testimonial-nav-btn,
+    .indicator {
+        transition: none;
+    }
+
+    .testimonial-slide.entering-from-right,
+    .testimonial-slide.entering-from-left,
+    .testimonial-slide.exit-to-left,
+    .testimonial-slide.exit-to-right {
+        transform: none;
+    }
+
+    .testimonial-nav-btn:active {
+        transform: none;
+    }
+
+    .indicator.active {
+        transform: none;
+    }
+}

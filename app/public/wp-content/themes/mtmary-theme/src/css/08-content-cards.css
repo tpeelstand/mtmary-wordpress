@@ -1,0 +1,130 @@
+/* =============================================================
+   Content Cards Block
+   Image cards with text overlay, 2 or 3 columns.
+   Add to: /mtmary-theme/assets/css/ pipeline
+   ============================================================= */
+
+/* ── Block wrapper ──────────────────────────────────────────── */
+.content-cards-block {
+    width: 100%;
+}
+
+/* ── Grid ───────────────────────────────────────────────────── */
+.content-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: .5rem;
+}
+
+/* 2 and 3 columns collapse to 1 on mobile (see RESPONSIVE below) */
+
+/* ── Individual card ────────────────────────────────────────── */
+.content-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin:10px;
+}
+
+/* ── Background image ───────────────────────────────────────── */
+.content-card__bg {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    z-index: 1;
+    transition: transform 0.4s ease;
+}
+
+/* Subtle zoom on hover */
+.content-card:hover .content-card__bg {
+    transform: scale( 1.03 );
+}
+
+/* ── Overlay ────────────────────────────────────────────────── */
+.content-card__overlay {
+    position: relative;
+    z-index: 2;
+    padding: var(--space-sm);
+    max-width: 675px;
+}
+
+/* Navy overlay — --color-navy */
+.content-card.overlay--navy .content-card__overlay {
+    background-color: rgba( 0, 63, 114, 0.92 );
+}
+
+/* Blue-mid overlay — --color-blue-mid */
+.content-card.overlay--blue .content-card__overlay {
+    background-color: rgba( 62, 150, 180, 0.92 );
+}
+
+/* ── Card body ──────────────────────────────────────────────── */
+.content-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* ── Heading — League Gothic ────────────────────────────────── */
+.content-card__heading {
+    font-family: var(--font-display);
+    font-size: var(--font-size-card-heading);
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--color-white);
+    margin: 0;
+}
+
+/* ── Text ───────────────────────────────────────────────────── */
+.content-card__text {
+    font-family: var(--font-body);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-base);
+    color: var(--color-white);
+    font-weight: var(--weight-semibold);
+    margin: 0;
+}
+
+/* ── Button — inherits from buttons.css .btn.gold ───────────── */
+.content-card__btn {
+    align-self: flex-start;
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESPONSIVE (mobile-first: base styles above = mobile, 1 col)
+   ════════════════════════════════════════════════════════════ */
+
+/* Tablet — 2 col */
+@media ( min-width: 769px ) {
+    .content-cards-block--cols-2 .content-cards-grid,
+    .content-cards-block--cols-3 .content-cards-grid {
+        grid-template-columns: repeat( 2, 1fr );
+    }
+
+    .content-card {
+        min-height: 420px;
+    }
+
+    .content-card__overlay {
+        padding: var(--card-padding);
+    }
+}
+
+/* Desktop — 3 col */
+@media ( min-width: 1025px ) {
+    .content-cards-block--cols-3 .content-cards-grid {
+        grid-template-columns: repeat( 3, 1fr );
+    }
+
+    .content-card {
+        min-height: 550px;
+    }
+}

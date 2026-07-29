@@ -1,0 +1,171 @@
+/* =============================================================
+   ACF Banner Block
+   ============================================================= */
+
+.banner-block {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    display: block;
+}
+
+.banner-inner {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: flex-end;
+    color: var(--color-white);
+    overflow: hidden;
+}
+
+/* Heights (mobile default) */
+.banner-block--hero .banner-inner {
+    min-height: var(--hero-height-md);
+}
+
+.banner-block--secondary_hero {
+    padding-top: 25px;
+}
+
+.banner-block--secondary_hero .banner-inner {
+    min-height: var(--hero-height-sm);
+}
+
+.banner-block--interior .banner-inner {
+    min-height: 200px;
+    align-items: stretch;
+}
+
+/* Bottom gradient */
+.banner-block--gradient .banner-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 63, 114, 0.85) 0%,
+        rgba(0, 63, 114, 0.35) 40%,
+        rgba(0, 0, 0, 0) 65%
+    );
+    pointer-events: none;
+    z-index: var(--z-base);
+}
+
+.banner-block--interior .banner-inner::after {
+    display: none;
+}
+
+/* Container */
+.banner-container {
+    position: relative;
+    z-index: calc(var(--z-base) + 1);
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-md) var(--space-lg);
+}
+
+.banner-row {
+    display: flex;
+    flex-direction: column;
+    gap:1.25rem;
+}
+
+/* Copy */
+.banner-copy-wrap {
+    width: 100%;
+}
+
+.banner-copy {
+    max-width: 800px;
+}
+
+.banner-copy.right {
+    margin-left: 0;
+    text-align: left;
+}
+
+/* Headline */
+.banner-block-header {
+    font-family: var(--font-display);
+    font-size: var(--font-size-h1);
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--color-white);
+    text-shadow: 0 5px 8px rgba(0,0,0, .8);
+    margin: 0 0 0.6rem;
+}
+
+.banner-copy p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1.15;
+    color: var(--color-white);
+    text-shadow: 0 5px 8px rgba(0,0,0, .7);
+    margin: 0;
+}
+
+/* CTA */
+.home-cta-row {
+    width: 100%;
+}
+
+.tall-hero-cta {
+    display: flex;
+}
+
+.tall-hero-cta-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.tall-hero-cta.right {
+    justify-content: flex-start;
+    display: flex;
+    width: 100%;
+}
+
+.tall-hero-cta.right .tall-hero-cta-list {
+    justify-content: flex-start;
+}
+
+/* Responsive (mobile-first: base styles above = mobile) */
+@media ( min-width: 769px ) {
+    .banner-block--hero .banner-inner        { min-height: 75vh; }
+    .banner-block--secondary_hero .banner-inner { min-height: var(--hero-height-md); }
+    .banner-block--interior .banner-inner    { min-height: var(--hero-height-sm); }
+    .banner-container                        { padding: 0 var(--space-lg) var(--space-lg); }
+    .tall-hero-cta-list                      { flex-direction: row; flex-wrap: wrap; gap: 1rem; align-items: center; }
+}
+
+/* Right-aligned copy/CTA only once nav switches to desktop layout */
+@media ( min-width: 992px ) {
+    .banner-copy.right {
+        margin-left: auto;
+        text-align: right;
+    }
+
+    .tall-hero-cta.right,
+    .tall-hero-cta.right .tall-hero-cta-list {
+        justify-content: flex-end;
+    }
+}
+
+@media ( min-width: 1025px ) {
+    .banner-block--hero .banner-inner        { min-height: 100vh; }
+    .banner-block--secondary_hero .banner-inner { min-height: var(--hero-height-lg); }
+    .banner-block--interior .banner-inner    { min-height: var(--hero-height-md); }
+}

@@ -1,0 +1,313 @@
+/* =============================================================
+   defaults.css — Variables, resets, and base typography
+   ============================================================= */
+
+:root {
+    /* ========================= BRAND COLORS ========================= */
+    --color-navy:        #003f72;
+    --color-navy-lt:     #005a8e; 
+    --color-blue-mid:    #3e96b4;
+    --color-blue-lt:     #d6e8ef;
+    --color-gold:        #ffc72a;
+    --color-red:         #cc0001;
+    --color-white:       #ffffff;
+    --color-black:       #000000;
+
+    /* ========================= SEMANTIC COLORS ========================= */
+    --color-primary:      var(--color-navy);
+    --color-primary-lt:   var(--color-navy-lt);
+    --color-accent:       var(--color-gold);
+    --color-text:         #222222;
+    --color-text-muted:   #777777;
+    --color-bg:           var(--color-white);
+    --color-surface:      #f9fafb;
+    --color-border:       #e5e5e5;
+    --color-link:         var(--color-navy-lt);
+    --color-link-hover:   var(--color-navy);
+    --color-error:        var(--color-red);
+
+    /* ========================= GRAYSCALE ========================= */
+    --color-gray-100:    #f5f5f5;
+    --color-gray-200:    #e5e5e5;
+    --color-gray-300:    #cccccc;
+    --color-gray-500:    #777777;
+    --color-gray-700:    #444444;
+
+    /* ========================= FONTS ========================= */
+    --font-display:      'League Gothic', sans-serif;
+    --font-heading:      'Raleway', sans-serif;
+    --font-body:         'Open Sans', sans-serif;
+
+    --weight-light:      300;
+    --weight-regular:    400;
+    --weight-semibold:   600;
+    --weight-bold:       700;
+
+    /* ========================= FLUID TYPE SCALE ========================= */
+    /* clamp( mobile-min, fluid-vw, desktop-max )                          */
+    --font-size-base:    clamp(0.938rem, 0.9rem + 0.2vw,   1rem);       /* 15px → 16px */
+    --font-size-sm:      clamp(0.8rem,   0.75rem + 0.25vw, 0.875rem);   /* 13px → 14px */
+    --font-size-md:      clamp(1rem,     0.95rem + 0.25vw, 1.125rem);   /* 16px → 18px */
+    --font-size-lg:      clamp(1.125rem, 1rem + 0.5vw,     1.25rem);    /* 18px → 20px */
+    --font-size-xl:      clamp(1.25rem, 1rem + 1.5vw, 1.5rem);            /* 20px → 32px */
+    --font-size-h6:      clamp(1rem,     0.95rem + 0.25vw, 1.125rem);   /* 16px → 18px */
+    --font-size-h5:      clamp(1.125rem, 1rem + 0.5vw,     1.25rem);    /* 18px → 20px */
+    --font-size-h4:      clamp(1.25rem,  1.1rem + 0.75vw,  1.5rem);     /* 20px → 24px */
+    --font-size-h3:      clamp(1.5rem,   1.25rem + 1vw,    1.875rem);   /* 24px → 30px */
+    --font-size-h2:      clamp(1.75rem,  1.4rem + 1.5vw,   2.25rem);    /* 28px → 36px */
+    --font-size-h1:      clamp(3.5rem,     1.75rem + 3.75vw,  8rem);       /* 32px → 48px */
+    --font-size-display: clamp(2.5rem,   1.75rem + 3vw,    6rem);       /* 40px → 96px */
+    --font-size-card-heading: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);    /* 28px → 48px */
+
+    --line-height-base:    1.6;
+    --line-height-heading: 1.2;
+    --line-height-display: 1;
+
+    /* ========================= LAYOUT ========================= */
+    ---nav-width:       1800px;
+    --max-width:        1600px;
+    --container-sm:     540px;
+    --container-md:     720px;
+    --container-lg:     960px;
+    --container-xl:     1140px;
+    --container-xxl:    1320px;
+    --hero-height-sm:   300px;
+    --hero-height-md:   450px;
+    --hero-height-lg:   600px;
+
+    /* ========================= SPACING ========================= */
+    --space-xs:          0.75rem;
+    --space-sm:          1rem;
+    --space-md:          2rem;
+    --space-lg:          4rem;
+    --space-xl:          8rem;
+    --section-padding:   var(--space-xl);
+    --card-padding:      var(--space-md);
+    --button-padding:    var(--space-xs) var(--space-sm);
+
+    /* ========================= BUTTON VARIANTS ========================= */
+    --btn-primary-bg:          var(--color-accent);
+    --btn-primary-color:       var(--color-black);
+    --btn-primary-border:      var(--color-accent);
+    --btn-primary-hover-bg:    var(--color-primary);
+    --btn-primary-hover-color: var(--color-white);
+
+    --btn-dark-bg:             var(--color-primary);
+    --btn-dark-color:          var(--color-white);
+    --btn-dark-border:         var(--color-primary);
+    --btn-dark-hover-bg:       var(--color-white);
+    --btn-dark-hover-color:    var(--color-navy);
+
+    --btn-blue-bg:             var(--color-blue-mid);
+    --btn-blue-color:          var(--color-white);
+    --btn-blue-border:         var(--color-blue-mid);
+    --btn-blue-hover-bg:       var(--color-navy-lt);
+    --btn-blue-hover-color:    var(--color-white);
+
+    --btn-white-bg:            var(--color-white);
+    --btn-white-color:         var(--color-navy);
+    --btn-white-border:        var(--color-white);
+    --btn-white-hover-bg:      var(--color-navy);
+    --btn-white-hover-color:   var(--color-white);
+
+    --btn-gold-bg:            var(--color-gold);
+    --btn-gold-color:         var(--color-navy);
+    --btn-gold-border:        var(--color-gold);
+    --btn-gold-hover-bg:      var(--color-navy);
+    --btn-gold-hover-color:   var(--color-white);
+
+    /* ========================= RADIUS / SHADOWS ========================= */
+    --radius-sm:     4px;
+    --radius-md:     8px;
+    --radius-lg:     16px;
+    --shadow-sm:     0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md:     0 6px 12px rgba(0,0,0,0.1);
+    --shadow-lg:     0 10px 25px rgba(0,0,0,0.15);
+
+    /* ========================= TRANSITIONS ========================= */
+    --transition-fast: 0.2s ease;
+    --transition:      all 0.3s ease;
+    --transition-slow: 0.5s ease;
+
+    /* ========================= Z-INDEX ========================= */
+    --z-base:      1;
+    --z-header:    1000;
+    --z-dropdown:  1100;
+    --z-overlay:   1200;
+    --z-modal:     1300;
+}
+
+/* Base reset
+   ============================================================= */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Body
+   ============================================================= */
+   .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: var(--z-header);
+    background: transparent;
+}
+
+.site-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(
+        to bottom,
+        rgba(0, 63, 114, 0.75),
+        transparent
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh !important;
+    position: static !important;
+    top: auto !important;
+    color: var(--color-text);
+}
+
+.home-page__content {
+    flex: 1 0 auto;
+}
+
+body,
+button,
+input,
+select,
+textarea  {
+    font-family: var(--font-body) !important;
+    font-size: var(--font-size-base) !important;
+    line-height: var(--line-height-base) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+
+/* Headings
+   ============================================================= */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    line-height: var(--line-height-heading);
+    color: var(--color-text);
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+h4 { font-size: var(--font-size-h4); }
+h5 { font-size: var(--font-size-h5); }
+h6 { font-size: var(--font-size-h6); }
+
+/* Display — League Gothic (hero titles, banners)
+   ============================================================= */
+.display-heading,
+.hero-title {
+    font-family: var(--font-display);
+    line-height: var(--line-height-display);
+}
+
+/* Paragraphs
+   ============================================================= */
+p {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    margin-bottom: 1rem;
+    color: var(--color-text);
+}
+
+/* Links
+   ============================================================= */
+a {
+    font-family: inherit;
+    color: var(--color-link);
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+a:hover,
+a:focus {
+    color: var(--color-link-hover);
+    text-decoration: none;
+}
+
+/* Lists
+   ============================================================= */
+ul, ol {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+}
+
+li {
+    margin-bottom: 0.25rem;
+}
+
+/* Inline elements
+   ============================================================= */
+strong, b { font-weight: 700; }
+em, i     { font-style: italic; }
+
+small {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-light);
+}
+
+/* Blockquote
+   ============================================================= */
+blockquote {
+    border-left: 5px solid transparent !important;
+    font-family: var(--font-heading);
+    font-size: var(--font-size-md);
+    font-style: italic;
+    padding-left: 1.25rem;
+    margin: 1.5rem 0;
+    color: var(--color-text-light);
+}
+
+/* Images
+   ============================================================= */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Horizontal rule
+   ============================================================= */
+hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 2rem 0;
+}
+
+/* Screen reader only (for accessibility)
+   ============================================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

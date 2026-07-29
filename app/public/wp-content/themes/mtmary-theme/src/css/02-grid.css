@@ -1,0 +1,46 @@
+/* theme.css — simple flexbox grid */
+.site-content {
+    display: block;
+}
+
+.grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grid-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.grid-50,
+.grid-33,
+.grid-25,
+.grid-66,
+.grid-75,
+.grid-100 {
+    flex: 0 0 100%;
+}
+
+@media (min-width: 769px) {
+    .grid-50 { flex: 0 0 calc(50% - 10px); }
+    .grid-33 { flex: 0 0 calc(33.333% - 14px); }
+    .grid-25 { flex: 0 0 calc(25% - 15px); }
+    .grid-66 { flex: 0 0 calc(66.666% - 7px); }
+    .grid-75 { flex: 0 0 calc(75% - 5px); }
+}
+
+/* Full width - edge to edge */
+.full-width {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Inner container to keep content readable */
+.full-width .full-width__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}

@@ -1,0 +1,7 @@
+/* Hide the WordPress admin bar on the front end */
+html {
+    margin-top: 0px !important;
+}
+#wpadminbar {
+    display: none;
+}
