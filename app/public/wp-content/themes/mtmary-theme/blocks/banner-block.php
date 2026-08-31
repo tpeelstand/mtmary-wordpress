@@ -98,7 +98,7 @@ function render_banner_block( $block, $content = '', $is_preview = false ) {
 
     if ( $add_gradient ) {
         $block_classes[] = 'banner-block--gradient';
-    }
+    } 
 
     $block_id = 'banner-bg-' . $block['id'];
 
