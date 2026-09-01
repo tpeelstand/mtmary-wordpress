@@ -72,7 +72,6 @@ function render_banner_block( $block, $content = '', $is_preview = false ) {
     }
 
     // ── Resolve alt text ────────────────────────────────────────────────────
-    // Priority: custom alt → image library alt → headline → empty
     $alt = '';
     if ( ! empty( $custom_alt ) ) {
         $alt = esc_attr( $custom_alt );
@@ -111,6 +110,20 @@ function render_banner_block( $block, $content = '', $is_preview = false ) {
     $section_label = $headline
         ? esc_attr( $headline )
         : esc_attr( $style_labels[ $style ] ?? __( 'Banner', 'mtmary-theme' ) );
+
+    // ── EDITOR PREVIEW: Show simplified version ─────────────────────────────
+    if ( $is_preview ) {
+        echo '<div style="border: 2px solid #0073aa; padding: 20px; background: #f0f0f0; text-align: center;">';
+        echo '<p><strong>Banner Preview:</strong> ' . esc_html( $style_labels[ $style ] ?? $style ) . '</p>';
+        if ( $headline ) {
+            echo '<h3>' . esc_html( $headline ) . '</h3>';
+        }
+        if ( $desktop_url ) {
+            echo '<img src="' . esc_url( $desktop_url ) . '" style="max-width: 100%; height: auto; max-height: 300px;" alt="' . $alt . '" />';
+        }
+        echo '</div>';
+        return;
+    }
 
     ?>
     <?php if ( $desktop_url ) : ?>
