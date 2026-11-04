@@ -8,10 +8,19 @@
     margin: 0 auto;
 }
 
+.grid-container-lg {
+    max-width: 80%;
+    margin: 0 auto;
+}
+
 .grid-row {
     display: flex;
     flex-wrap: wrap;
     gap: 20px;
+}
+
+.grid-row--center {
+    align-items: center;
 }
 
 .grid-50,

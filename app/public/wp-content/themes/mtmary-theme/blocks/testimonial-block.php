@@ -138,23 +138,25 @@ function render_testimonial_block( $block, $content = '', $is_preview = false ) 
                 <?php endforeach; ?>
             </div>
 
-            <!-- Navigation -->
-            <div class="testimonial-nav">
-                <button
-                    class="testimonial-nav-btn testimonial-nav-prev"
-                    aria-label="<?php esc_attr_e( 'Previous testimonial', 'mtmary-theme' ); ?>"
-                    aria-controls="<?php echo esc_attr( $slides_id ); ?>"
-                >
-                    <span aria-hidden="true">&lsaquo;</span>
-                </button>
-                <button
-                    class="testimonial-nav-btn testimonial-nav-next"
-                    aria-label="<?php esc_attr_e( 'Next testimonial', 'mtmary-theme' ); ?>"
-                    aria-controls="<?php echo esc_attr( $slides_id ); ?>"
-                >
-                    <span aria-hidden="true">&rsaquo;</span>
-                </button>
-            </div>
+                        <!-- Navigation -->
+            <?php if ( $total > 1 ) : ?>
+                <div class="testimonial-nav">
+                    <button
+                        class="testimonial-nav-btn testimonial-nav-prev"
+                        aria-label="<?php esc_attr_e( 'Previous testimonial', 'mtmary-theme' ); ?>"
+                        aria-controls="<?php echo esc_attr( $slides_id ); ?>"
+                    >
+                        <span aria-hidden="true">&lsaquo;</span>
+                    </button>
+                    <button
+                        class="testimonial-nav-btn testimonial-nav-next"
+                        aria-label="<?php esc_attr_e( 'Next testimonial', 'mtmary-theme' ); ?>"
+                        aria-controls="<?php echo esc_attr( $slides_id ); ?>"
+                    >
+                        <span aria-hidden="true">&rsaquo;</span>
+                    </button>
+                </div>
+            <?php endif; ?>
 
             <!-- Indicators (optional) -->
             <?php if ( $total > 1 ) : ?>

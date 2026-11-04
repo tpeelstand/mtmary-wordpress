@@ -12,7 +12,7 @@ if ( $show_cta !== false ) : // Default to true if not set
 ?>
 <section class="section">
     <div class="program-callout">
-        <div class="grid-container">
+        <div class="grid-container-lg">
             <div class="grid-row">
                 <div class="grid-66">
                     <h3>DISCOVER OUR VIBRANT COMMUNITY</h3>

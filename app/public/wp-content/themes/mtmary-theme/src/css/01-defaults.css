@@ -45,27 +45,31 @@
 
     /* ========================= FLUID TYPE SCALE ========================= */
     /* clamp( mobile-min, fluid-vw, desktop-max )                          */
+    
     --font-size-base:    clamp(0.938rem, 0.9rem + 0.2vw,   1rem);       /* 15px → 16px */
     --font-size-sm:      clamp(0.8rem,   0.75rem + 0.25vw, 0.875rem);   /* 13px → 14px */
     --font-size-md:      clamp(1rem,     0.95rem + 0.25vw, 1.125rem);   /* 16px → 18px */
     --font-size-lg:      clamp(1.125rem, 1rem + 0.5vw,     1.25rem);    /* 18px → 20px */
-    --font-size-xl:      clamp(1.25rem, 1rem + 1.5vw, 1.5rem);            /* 20px → 32px */
-    --font-size-h6:      clamp(1rem,     0.95rem + 0.25vw, 1.125rem);   /* 16px → 18px */
-    --font-size-h5:      clamp(1.125rem, 1rem + 0.5vw,     1.25rem);    /* 18px → 20px */
-    --font-size-h4:      clamp(1.25rem,  1.1rem + 0.75vw,  1.5rem);     /* 20px → 24px */
-    --font-size-h3:      clamp(1.5rem,   1.25rem + 1vw,    1.875rem);   /* 24px → 30px */
-    --font-size-h2:      clamp(1.75rem,  1.4rem + 1.5vw,   2.25rem);    /* 28px → 36px */
-    --font-size-h1:      clamp(3.5rem,     1.75rem + 3.75vw,  8rem);       /* 32px → 48px */
+    --font-size-xl:      clamp(1.25rem, 1rem + 1.5vw, 1.5rem);          /* 20px → 24px */
+
+    --font-size-h6:      clamp(1.125rem, 1.010rem + 0.240vw, 1.25rem);   /* 18px → 20px */
+    --font-size-h5:      clamp(1.375rem, 1.144rem + 0.481vw, 1.625rem);  /* 22px → 26px */
+    --font-size-h4:      clamp(1.75rem,  1.288rem + 0.962vw, 2.25rem);   /* 28px → 36px */
+    --font-size-h3:      clamp(2.25rem,  1.558rem + 1.442vw, 3rem);      /* 36px → 48px */
+    --font-size-h2:      clamp(2.75rem,  1.827rem + 1.923vw, 3.75rem);   /* 44px → 60px */
+    --font-size-h1:      clamp(3.25rem,  2.096rem + 2.404vw, 4.5rem);    /* 52px → 72px */
+                 
+    --font-size-acc-heading: clamp(2rem, 1.5rem + 1.5vw, 2.5rem);       /* 32px → 40px */
     --font-size-display: clamp(2.5rem,   1.75rem + 3vw,    6rem);       /* 40px → 96px */
-    --font-size-card-heading: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);    /* 28px → 48px */
+    --font-size-card-heading: clamp(1.75rem, 1.4rem + 1.5vw, 3rem);     /* 28px → 48px */
 
     --line-height-base:    1.6;
     --line-height-heading: 1.2;
     --line-height-display: 1;
 
     /* ========================= LAYOUT ========================= */
-    ---nav-width:       1800px;
-    --max-width:        1600px;
+    --nav-width:        1800px;
+    --max-width:        1800px;
     --container-sm:     540px;
     --container-md:     720px;
     --container-lg:     960px;
@@ -76,14 +80,106 @@
     --hero-height-lg:   600px;
 
     /* ========================= SPACING ========================= */
-    --space-xs:          0.75rem;
-    --space-sm:          1rem;
-    --space-md:          2rem;
-    --space-lg:          4rem;
-    --space-xl:          8rem;
+    --space-xs:          0.75rem;   /* 12px */
+    --space-sm:          1rem;      /* 16px */
+    --space-md:          2rem;      /* 32px */
+    --space-lg:          4rem;      /* 64px */
+    --space-xl:          8rem;      /* 128px */
     --section-padding:   var(--space-xl);
     --card-padding:      var(--space-md);
     --button-padding:    var(--space-xs) var(--space-sm);
+
+    /* MARGIN RESET CLASS */
+    .m-center { margin: 0 auto; }
+
+    /* BORDER CLASSES */
+    .bb-gold { border-bottom: 5px solid var(--color-gold); max-width: 60%; margin: 0 auto;}
+    @media screen and (min-width: 782px) {
+        .bb-gold { border-right: 5px solid var(--color-gold); border-bottom: none; }
+    }
+
+    .bl-gold { border-left: 5px solid var(--color-gold); padding-left: var(--space-sm); }
+
+    /* ========================= LINK VARIANTS ========================= */
+    .white-link {
+        color: var(--color-white);
+        border-bottom: 2px solid transparent;
+        text-decoration: none;
+        font-weight: var(--weight-bold);
+    }
+
+    .white-link:hover,
+    .white-link:focus {
+        color: var(--color-white);
+        text-decoration: none;
+        border-bottom: 2px solid var(--color-white);
+    }
+    .gold-link {
+        color: var(--color-accent);
+        border-bottom: 2px solid transparent;
+        text-decoration: none;
+        font-weight: var(--weight-bold);
+    }
+    /* =============================================================
+   Padding utilities — for WP "Additional CSS class(es)"
+   Scale: 0 | xs (0.75rem) | sm (1rem) | md (2rem) | lg (4rem) | xl (8rem)
+   ============================================================= */
+
+/* All sides */
+.p-0  { padding: 0; }
+.p-xs { padding: var(--space-xs); }
+.p-sm { padding: var(--space-sm); }
+.p-md { padding: var(--space-md); }
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+/* Top */
+.pt-0  { padding-top: 0; }
+.pt-xs { padding-top: var(--space-xs); }
+.pt-sm { padding-top: var(--space-sm); }
+.pt-md { padding-top: var(--space-md); }
+.pt-lg { padding-top: var(--space-lg); }
+.pt-xl { padding-top: var(--space-xl); }
+
+/* Bottom */
+.pb-0  { padding-bottom: 0; }
+.pb-xs { padding-bottom: var(--space-xs); }
+.pb-sm { padding-bottom: var(--space-sm); }
+.pb-md { padding-bottom: var(--space-md); }
+.pb-lg { padding-bottom: var(--space-lg); }
+.pb-xl { padding-bottom: var(--space-xl); }
+
+/* Left */
+.pl-0  { padding-left: 0; }
+.pl-xs { padding-left: var(--space-xs); }
+.pl-sm { padding-left: var(--space-sm); }
+.pl-md { padding-left: var(--space-md); }
+.pl-lg { padding-left: var(--space-lg); }
+.pl-xl { padding-left: var(--space-xl); }
+
+/* Right */
+.pr-0  { padding-right: 0; }
+.pr-xs { padding-right: var(--space-xs); }
+.pr-sm { padding-right: var(--space-sm); }
+.pr-md { padding-right: var(--space-md); }
+.pr-lg { padding-right: var(--space-lg); }
+.pr-xl { padding-right: var(--space-xl); }
+
+/* Horizontal (left + right) */
+.px-0  { padding-left: 0;               padding-right: 0; }
+.px-xs { padding-left: var(--space-xs); padding-right: var(--space-xs); }
+.px-sm { padding-left: var(--space-sm); padding-right: var(--space-sm); }
+.px-md { padding-left: var(--space-md); padding-right: var(--space-md); }
+.px-lg { padding-left: var(--space-lg); padding-right: var(--space-lg); }
+.px-xl { padding-left: var(--space-xl); padding-right: var(--space-xl); }
+
+/* Vertical (top + bottom) */
+.py-0  { padding-top: 0;               padding-bottom: 0; }
+.py-xs { padding-top: var(--space-xs); padding-bottom: var(--space-xs); }
+.py-sm { padding-top: var(--space-sm); padding-bottom: var(--space-sm); }
+.py-md { padding-top: var(--space-md); padding-bottom: var(--space-md); }
+.py-lg { padding-top: var(--space-lg); padding-bottom: var(--space-lg); }
+.py-xl { padding-top: var(--space-xl); padding-bottom: var(--space-xl); }
 
     /* ========================= BUTTON VARIANTS ========================= */
     --btn-primary-bg:          var(--color-accent);
@@ -201,7 +297,13 @@ textarea  {
 
 /* Headings
    ============================================================= */
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: var(--line-height-display);
+    color: var(--color-navy);
+}
+
+h4, h5, h6 {
     font-family: var(--font-heading);
     line-height: var(--line-height-heading);
     color: var(--color-text);
@@ -234,17 +336,19 @@ p {
 
 /* Links
    ============================================================= */
-a {
+p a {
     font-family: inherit;
-    color: var(--color-link);
-    text-decoration: underline;
-    transition: color 0.2s ease;
+    color: var(--color-navy);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    font-weight: var(--weight-bold);
 }
 
-a:hover,
-a:focus {
-    color: var(--color-link-hover);
+p a:hover,
+p a:focus {
+    color: var(--color-navy);
     text-decoration: none;
+    border-bottom: 2px solid var(--color-navy);
 }
 
 /* Lists
@@ -257,8 +361,19 @@ ul, ol {
     padding-left: 1.5rem;
 }
 
-li {
-    margin-bottom: 0.25rem;
+li a {
+    font-family: inherit;
+    color: var(--color-navy);
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    font-weight: var(--weight-bold);
+}
+
+li a:hover,
+li a:focus {
+    color: var(--color-navy);
+    text-decoration: none;
+    border-bottom: 2px solid var(--color-navy);
 }
 
 /* Inline elements

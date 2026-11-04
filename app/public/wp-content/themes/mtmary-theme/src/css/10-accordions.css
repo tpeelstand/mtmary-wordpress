@@ -1,0 +1,27 @@
+.wp-block-accordion {
+    max-width: 90%;
+    margin:0 auto;
+    padding: 10px;
+    
+}
+
+.wp-block-accordion-item {
+    border-top: .2rem solid var(--color-navy);
+}
+
+.wp-block-accordion-heading__toggle-title {
+    font-size: var(--font-size-acc-heading);
+    text-transform: uppercase;
+    font-family: var(--font-display);
+}
+.wp-block-accordion-heading__toggle:hover .wp-block-accordion-heading__toggle-title {
+    text-decoration: none;
+}
+.wp-block-accordion-heading__toggle-icon {
+    font-size: var(--font-size-acc-heading);
+    font-weight: var(--weight-bold);
+}
+.wp-block-accordion-heading__toggle:not(:focus-visible) {
+    background: none;
+    color: var(--color-navy);
+}

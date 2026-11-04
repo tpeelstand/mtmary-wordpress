@@ -11,7 +11,7 @@ function mytheme_enqueue_assets() {
     $main_css = $css_dir . 'main.css';
     if ( file_exists( $main_css ) ) {
         $version = filemtime( $main_css );
-        wp_enqueue_style( 'main-style', $css_uri . 'main.css', array(), $version );
+        wp_enqueue_style( 'main-style', $css_uri . 'main.css', array( 'generate-style' ), $version );
     }
 
     // Get all .min.js files in the dist/js folder
@@ -28,5 +28,3 @@ function mytheme_enqueue_assets() {
     }
 }
 add_action( 'wp_enqueue_scripts', 'mytheme_enqueue_assets' );
-
-?>

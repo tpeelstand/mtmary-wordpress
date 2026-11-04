@@ -62,6 +62,7 @@
 /* Blue-mid overlay — --color-blue-mid */
 .content-card.overlay--blue .content-card__overlay {
     background-color: rgba( 62, 150, 180, 0.92 );
+    min-height: 225px;
 }
 
 /* ── Card body ──────────────────────────────────────────────── */

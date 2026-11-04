@@ -34,3 +34,5 @@ function set_default_page_template( $template ) {
     return $template;
 }
 add_filter( 'default_page_template', 'set_default_page_template' );
+
+add_filter( 'Yoast\WP\SEO\should_index_indexables', '__return_true' );

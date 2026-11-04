@@ -36,9 +36,9 @@
     min-height: var(--hero-height-sm);
 }
 
+/* Interior – Regular: copy (breadcrumbs + title) sits at the bottom in normal flow */
 .banner-block--interior .banner-inner {
     min-height: 200px;
-    align-items: stretch;
 }
 
 /* Bottom gradient */
@@ -53,11 +53,7 @@
         rgba(0, 0, 0, 0) 65%
     );
     pointer-events: none;
-    z-index: var(--z-base);
-}
-
-.banner-block--interior .banner-inner::after {
-    display: none;
+    z-index: 1;
 }
 
 /* Container */
@@ -70,10 +66,15 @@
     padding: var(--space-md) var(--space-md) var(--space-lg);
 }
 
+/* Interior – Regular: keep the same bottom spacing the old absolute title had */
+.banner-block--interior .banner-container {
+    padding-bottom: 3rem;
+}
+
 .banner-row {
     display: flex;
     flex-direction: column;
-    gap:1.25rem;
+    gap: 1.25rem;
 }
 
 /* Copy */
@@ -93,7 +94,7 @@
 /* Headline */
 .banner-block-header {
     font-family: var(--font-display);
-    font-size: var(--font-size-h1);
+    font-size: var(--font-size-h2);
     font-weight: var(--weight-regular);
     line-height: 1;
     text-transform: uppercase;
@@ -101,6 +102,7 @@
     color: var(--color-white);
     text-shadow: 0 5px 8px rgba(0,0,0, .8);
     margin: 0 0 0.6rem;
+    z-index: 2;
 }
 
 .banner-copy p {
@@ -148,6 +150,7 @@
     .banner-block--secondary_hero .banner-inner { min-height: var(--hero-height-md); }
     .banner-block--interior .banner-inner    { min-height: var(--hero-height-sm); }
     .banner-container                        { padding: 0 var(--space-lg) var(--space-lg); }
+    .banner-block--interior .banner-container { padding-bottom: 3rem; }
     .tall-hero-cta-list                      { flex-direction: row; flex-wrap: wrap; gap: 1rem; align-items: center; }
 }
 
@@ -168,4 +171,196 @@
     .banner-block--hero .banner-inner        { min-height: 100vh; }
     .banner-block--secondary_hero .banner-inner { min-height: var(--hero-height-lg); }
     .banner-block--interior .banner-inner    { min-height: var(--hero-height-md); }
+}
+
+
+/* =============================================================
+   Interior – Blue Box & Interior – Side Panel
+   ============================================================= */
+
+/* Shared image height for both alt interior styles */
+.banner-block--interior-alt .banner-inner {
+    height: auto;
+    min-height: 260px;
+}
+
+/* Breadcrumbs (Regular, Blue Box, Side Panel) */
+.banner-copy .site-breadcrumbs,
+.banner-box .site-breadcrumbs,
+.banner-panel-crumbs .site-breadcrumbs {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0 0 0.75rem;
+}
+
+.banner-copy .site-breadcrumbs a,
+.banner-box .site-breadcrumbs a,
+.banner-panel-crumbs .site-breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+    font-weight: var(--weight-regular, 400);
+}
+
+.banner-copy .site-breadcrumbs a:hover,
+.banner-copy .site-breadcrumbs a:focus-visible,
+.banner-box .site-breadcrumbs a:hover,
+.banner-box .site-breadcrumbs a:focus-visible,
+.banner-panel-crumbs .site-breadcrumbs a:hover,
+.banner-panel-crumbs .site-breadcrumbs a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Regular banner: breadcrumbs sit over the photo, so keep them legible */
+.banner-container .breadcrumb_last {
+    border-bottom: 2px dotted var(--color-white);
+}
+
+/* Blue Box: breadcrumbs sit over the blue background, so keep them legible */
+.banner-box .breadcrumb_last {
+    border-bottom: 2px dotted var(--color-white);
+}
+
+/* Side Panel: breadcrumbs sit over the blue background, so keep them legible */
+.banner-panel-crumbs .breadcrumb_last {
+    border-bottom: 2px dotted var(--color-primary);
+}
+
+/* Regular banner: breadcrumbs sit over the photo, so keep them legible */
+.banner-copy .site-breadcrumbs {
+    color: var(--color-white);
+    text-shadow: 0 3px 6px rgba(0, 0, 0, .8);
+}
+
+/* ── Interior – Blue Box ─────────────────────────────────────── */
+
+.banner-box {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: -2.5rem;
+    padding: 2rem var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.banner-box-title {
+    font-family: var(--font-display);
+    font-size: var(--font-size-h2);
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--color-white);
+    margin: 0 0 1rem;
+}
+
+.banner-box-sub {
+    font-family: var(--font-body);
+    font-size: var(--font-size-xl);
+    font-weight: var(--weight-semibold);
+    line-height: 1.3;
+    color: var(--color-white);
+    margin: 0;
+}
+
+/* ── Interior – Side Panel ───────────────────────────────────── */
+
+.banner-panel {
+    position: relative;
+    z-index: 3;
+    padding: 2.5rem var(--space-md);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.banner-panel-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 4vw, 4rem);
+    font-weight: var(--weight-regular);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-white);
+    margin: 0 0 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px dotted rgba(255, 255, 255, 0.8);
+}
+
+.banner-panel-links {
+    list-style: disc;
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+}
+
+.banner-panel-links li {
+    margin: 0 0 1.25rem;
+}
+
+.banner-panel-links li:last-child {
+    margin-bottom: 0;
+}
+
+.banner-panel-links li::marker {
+    color: var(--color-white);
+}
+
+.banner-panel-links a {
+    font-family: var(--font-display);
+    font-weight: var(--weight-regular);
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.banner-panel-links a:hover,
+.banner-panel-links a:focus-visible {
+    text-decoration: none;
+    border-bottom: 2px dotted var(--color-white);
+    color: var(--color-white);
+}
+
+/* Breadcrumbs to the right of the panel, below the image */
+.banner-panel-crumbs {
+    padding: 1rem var(--space-md) 0;
+    color: var(--color-primary);
+}
+
+/* Keep the content area (and footer) below the floated panel on short pages */
+.entry-content::after {
+    content: '';
+    display: table;
+    clear: both;
+}
+
+@media ( min-width: 769px ) {
+    .banner-block--interior-alt .banner-inner { min-height: 380px; }
+}
+
+@media ( min-width: 992px ) {
+    /* Blue Box: ~2/3 width, pulled up over the bottom of the image */
+    .banner-box {
+        width: 67%;
+        margin-top: -6.5rem;
+        padding: 3rem 3rem 3rem clamp(3rem, 4vw, 10rem);
+    }
+
+    /* Side Panel: ~1/3 width, pulled up over the image, content flows to its right */
+    .banner-panel {
+        float: left;
+        width: 33%;
+        max-width: 640px;
+        margin: -12rem 5rem 3rem 0;
+        padding: 5rem 3rem 5rem 4.5rem;
+    }
+
+    .banner-panel-crumbs {
+        padding: 1rem 0 0;
+    }
+}
+
+@media ( min-width: 1025px ) {
+    .banner-block--interior-alt .banner-inner { min-height: 600px; }
 }

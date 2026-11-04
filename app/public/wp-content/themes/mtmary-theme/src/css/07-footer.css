@@ -23,9 +23,8 @@
 .program-callout h3 {
     color: #fff;
     text-transform: uppercase;
-    font-size: clamp(48px, 2vw, 84px);
+    font-size: var(--font-size-h2);
     margin: 0;
-    font-weight: bold;
 }
 
 .program-callout__buttons {

@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'equalizedigital/accessibility-checker',
-        'pretty_version' => 'v1.48.0',
-        'version' => '1.48.0.0',
-        'reference' => 'e8518a4bf520c06a33b9caafefe215e4f9248177',
+        'pretty_version' => 'v1.51.1',
+        'version' => '1.51.1.0',
+        'reference' => '142302a6e7ab8f516aefab475e71a5b7f2cade1a',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -31,9 +31,9 @@
             'dev_requirement' => false,
         ),
         'equalizedigital/accessibility-checker' => array(
-            'pretty_version' => 'v1.48.0',
-            'version' => '1.48.0.0',
-            'reference' => 'e8518a4bf520c06a33b9caafefe215e4f9248177',
+            'pretty_version' => 'v1.51.1',
+            'version' => '1.51.1.0',
+            'reference' => '142302a6e7ab8f516aefab475e71a5b7f2cade1a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
